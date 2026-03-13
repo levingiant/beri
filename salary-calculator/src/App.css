@@ -1,0 +1,554 @@
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-picker {
+  position: relative;
+}
+
+.btn-lang {
+  background: #e8eaf0;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-lang:hover {
+  background: #d0d5dd;
+}
+
+.lang-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  z-index: 1000;
+  min-width: 120px;
+  padding: 4px 0;
+}
+
+.lang-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  color: #1a1a2e;
+  transition: background 0.1s;
+}
+
+.lang-menu button:hover {
+  background: #f0f2f5;
+}
+
+.lang-menu button.active {
+  font-weight: 700;
+  color: #4361ee;
+}
+
+[dir='rtl'] .lang-menu {
+  right: auto;
+  left: 0;
+  text-align: right;
+}
+
+[dir='rtl'] .lang-menu button {
+  text-align: right;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  color: #16213e;
+}
+
+.currency-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.currency-selector label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.currency-selector select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+/* Layout */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.left-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  color: #16213e;
+  border-bottom: 2px solid #e8eaf0;
+  padding-bottom: 8px;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+/* Input rows */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.input-row label {
+  font-weight: 500;
+  min-width: 140px;
+  font-size: 0.9rem;
+}
+
+.input-row input[type='text'],
+.input-row input[type='number'] {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.input-row input:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.15);
+}
+
+.percent-input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.percent-input input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.percent-input input:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.15);
+}
+
+.percent-input span {
+  font-weight: 600;
+  color: #555;
+}
+
+/* Buttons */
+.btn-add {
+  background: #4361ee;
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-add:hover {
+  background: #3a56d4;
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.btn-remove:hover {
+  background: #fdecea;
+}
+
+/* Export Button */
+.btn-export {
+  background: #16213e;
+  color: #fff;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.btn-export:hover {
+  background: #0f172a;
+}
+
+.btn-export:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Calendar */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.calendar-nav button {
+  background: #e8eaf0;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.15s;
+}
+
+.calendar-nav button:hover {
+  background: #d0d5dd;
+}
+
+.month-label {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-header {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #888;
+  padding: 4px 0;
+}
+
+.calendar-cell {
+  text-align: center;
+  padding: 8px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.12s;
+  user-select: none;
+}
+
+.calendar-cell:hover:not(.empty) {
+  background: #e8eaf0;
+}
+
+.calendar-cell.selected {
+  background: #4361ee;
+  color: #fff;
+  font-weight: 600;
+}
+
+.calendar-cell.selected:hover {
+  background: #3a56d4;
+}
+
+.calendar-cell.selected.weekend {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.calendar-cell.selected.weekend:hover {
+  background: #d97706;
+}
+
+.calendar-cell.day-off {
+  background: #ef4444;
+  color: #fff;
+  font-weight: 600;
+}
+
+.calendar-cell.day-off:hover {
+  background: #dc2626;
+}
+
+.calendar-cell.empty {
+  cursor: default;
+}
+
+/* Calendar Legend */
+.calendar-legend {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend-dot.work {
+  background: #4361ee;
+}
+
+.legend-dot.weekend {
+  background: #f59e0b;
+}
+
+.legend-dot.off {
+  background: #ef4444;
+}
+
+.calendar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.day-count {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #555;
+  font-weight: 500;
+}
+
+/* Context Menu */
+.context-menu {
+  position: fixed;
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  z-index: 1000;
+  min-width: 150px;
+  padding: 4px 0;
+}
+
+.context-menu-title {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #888;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.context-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  color: #1a1a2e;
+  transition: background 0.1s;
+}
+
+.context-menu button:hover {
+  background: #f0f2f5;
+}
+
+/* Salary Summary */
+.salary-summary table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.salary-summary td {
+  padding: 8px 4px;
+  font-size: 0.9rem;
+}
+
+.salary-summary .amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.salary-summary .subtotal td {
+  border-top: 1px solid #e8eaf0;
+  font-weight: 600;
+}
+
+.salary-summary .fee-row td {
+  color: #555;
+  font-size: 0.85rem;
+}
+
+.salary-summary .total td {
+  border-top: 2px solid #16213e;
+  font-size: 1.05rem;
+  padding-top: 12px;
+}
+
+/* Additional Info Table */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table td {
+  padding: 6px 4px;
+  vertical-align: top;
+}
+
+.info-table .info-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  width: 130px;
+  color: #555;
+  padding-top: 10px;
+}
+
+.info-table input,
+.info-table textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.info-table input:focus,
+.info-table textarea:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.15);
+}
+
+/* RTL Support */
+[dir='rtl'] .app {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir='rtl'] .salary-summary .amount {
+  text-align: left;
+}
+
+[dir='rtl'] .day-count {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir='rtl'] .context-menu button {
+  text-align: right;
+}
+
+[dir='rtl'] .calendar-nav button:first-child {
+  order: 2;
+}
+
+[dir='rtl'] .calendar-nav button:last-child {
+  order: 0;
+}
+
+[dir='rtl'] .calendar-nav .month-label {
+  order: 1;
+}

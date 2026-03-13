@@ -1,0 +1,11 @@
+# Media files
+*.mp4
+*.mkv
+*.avi
+*.mov
+
+# OS files
+.DS_Store
+
+# Stam directory (large media)
+stam/
